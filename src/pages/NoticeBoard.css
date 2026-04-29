@@ -1,0 +1,225 @@
+/* ── Notice Board Page ── */
+.noticeboard-page {
+  min-height: 80vh;
+}
+
+.noticeboard-hero {
+  background: linear-gradient(135deg, #072C52 0%, #0B3D6E 100%);
+  padding: 48px 24px 52px;
+  text-align: center;
+  position: relative;
+}
+
+.noticeboard-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 36px;
+  background: #f0f5fb;
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.noticeboard-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.noticeboard-hero p {
+  color: #aac4e0;
+  font-size: 15px;
+}
+
+.noticeboard-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+}
+
+/* ── Filters ── */
+.nb-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.nb-filter-btn {
+  background: #fff;
+  border: 1.5px solid #c8daf0;
+  color: #0B3D6E;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: all 0.2s;
+}
+
+.nb-filter-btn:hover { background: #e8f0fa; }
+.nb-filter-btn.active {
+  background: #0B3D6E;
+  color: #fff;
+  border-color: #0B3D6E;
+}
+
+.nb-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: #5a7a99;
+}
+
+/* ── Cards ── */
+.nb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb-card {
+  border-radius: 10px;
+  border-top: 0.5px solid rgba(0,0,0,0.06);
+  border-right: 0.5px solid rgba(0,0,0,0.06);
+  border-bottom: 0.5px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.nb-card:hover { box-shadow: 0 4px 16px rgba(11,61,110,0.1); }
+
+.nb-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.nb-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.nb-uni-badge {
+  background: #0B3D6E;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nb-university {
+  font-size: 12px;
+  color: #5a7a99;
+  margin-bottom: 3px;
+}
+
+.nb-uni-link {
+  color: #0B3D6E;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 4px;
+}
+.nb-uni-link:hover { text-decoration: underline; }
+
+.nb-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2a3a;
+  line-height: 1.4;
+}
+
+.nb-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nb-type-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nb-deadline {
+  font-size: 12px;
+  color: #5a7a99;
+  white-space: nowrap;
+}
+
+.nb-chevron {
+  font-size: 10px;
+  color: #8aadcc;
+}
+
+/* ── Expanded detail ── */
+.nb-card-detail {
+  padding: 0 20px 18px 20px;
+  border-top: 0.5px solid rgba(0,0,0,0.07);
+  padding-top: 14px;
+}
+
+.nb-card-detail p {
+  font-size: 14px;
+  color: #2a3a4a;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.nb-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.nb-btn-link {
+  background: #0B3D6E;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: background 0.2s;
+}
+
+.nb-btn-link:hover { background: #072C52; }
+
+/* ── Skeleton ── */
+.nb-skeleton {
+  height: 68px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e8eef5 25%, #f4f7fb 50%, #e8eef5 75%);
+  background-size: 200% 100%;
+  animation: nb-shimmer 1.4s infinite;
+}
+
+@keyframes nb-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .nb-card-main { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .nb-card-right { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .nb-count { margin-left: 0; }
+}
